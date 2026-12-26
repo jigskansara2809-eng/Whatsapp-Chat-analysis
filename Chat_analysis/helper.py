@@ -4,6 +4,13 @@ from collections import Counter
 import emoji
 import seaborn as sns
 
+from pathlib import Path
+
+def most_common_words(selected_user, df):
+    stop_words_path = Path(__file__).resolve().parent / "stop_hinglish.txt"
+
+    with open(stop_words_path, "r", encoding="utf-8") as f:
+        stop_words = set(f.read().split())
 
 def fetch_stats(selected_user,df):
 
